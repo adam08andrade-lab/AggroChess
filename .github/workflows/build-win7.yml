@@ -1,3 +1,4 @@
+
 name: Build AggroChess for Windows 7 (32-bit)
 
 on:
@@ -8,11 +9,12 @@ jobs:
     runs-on: windows-2022
 
     steps:
-           - name: Get AggroChess 5.2.0
+      - name: Get AggroChess 5.2.0
         uses: actions/checkout@v4
         with:
           repository: PhelRin/AggroChess
           ref: 5c44062
+
       - name: Install nightly Rust
         uses: dtolnay/rust-toolchain@nightly
         with:
@@ -26,3 +28,4 @@ jobs:
         with:
           name: AggroChess-5.2.0-Windows-7-32-bit
           path: target/i686-win7-windows-msvc/release/aggro_chess.exe
+
