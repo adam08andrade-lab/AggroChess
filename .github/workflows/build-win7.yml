@@ -1,0 +1,28 @@
+name: Build AggroChess for Windows 7 (32-bit)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Get AggroChess 5.2.0
+        uses: actions/checkout@v4
+        with:
+          ref: v5.2.0
+
+      - name: Install nightly Rust
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+
+      - name: Build 32-bit Windows 7 executable
+        run: cargo build --release --locked -Z build-std=std,panic_abort --target i686-win7-windows-msvc
+
+      - name: Save executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: AggroChess-5.2.0-Windows-7-32-bit
+          path: target/i686-win7-windows-msvc/release/aggro_chess.exe
